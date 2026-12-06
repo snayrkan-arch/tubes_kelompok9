@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS `pesanan` (
   `nama_pelanggan`    VARCHAR(100)  NOT NULL,
   `nomor_pelanggan`   VARCHAR(20)   NULL DEFAULT NULL,
   `tanggal_waktu`     DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `metode_pemesanan`  ENUM('langsung','whatsapp') NOT NULL DEFAULT 'langsung',
+  `metode_pemesanan`  ENUM('langsung','whatsapp','maxim') NOT NULL DEFAULT 'langsung',
   `jenis_pesanan`     ENUM('dine_in','take_away') NOT NULL DEFAULT 'dine_in',
   `status_pesanan`    ENUM('menunggu','diproses','selesai','dibatalkan') NOT NULL DEFAULT 'menunggu',
   PRIMARY KEY (`id_pesanan`),
@@ -137,6 +137,7 @@ ON DUPLICATE KEY UPDATE
 INSERT INTO `pesanan` (`id_pesanan`, `id_user`, `nama_pelanggan`, `nomor_pelanggan`, `tanggal_waktu`, `metode_pemesanan`, `jenis_pesanan`, `status_pesanan`) VALUES
 (1, 2, 'Andi Pratama', '081255443322', NOW(), 'langsung', 'dine_in',   'selesai'),
 (2, 2, 'Rina Marlina', '085211223344', NOW(), 'whatsapp', 'take_away', 'selesai'),
+(3, 2, 'Budi Santoso', NULL,           NOW(), 'maxim',    'take_away', 'diproses'),
 (4, 1, 'Dewi Lestari', '082199887766', NOW(), 'langsung', 'dine_in',   'menunggu')
 ON DUPLICATE KEY UPDATE
   `nama_pelanggan`   = VALUES(`nama_pelanggan`),

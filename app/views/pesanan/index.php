@@ -58,7 +58,7 @@
           <td><?= htmlspecialchars($p['nama_pelanggan']) ?></td>
           <td class="text-sm text-muted"><?= htmlspecialchars($p['nama_user'] ?? '-') ?></td>
           <td>
-            <?php $icons = ['langsung'=>'🏪','whatsapp'=>'💬',''=>'🛵']; ?>
+            <?php $icons = ['langsung'=>'🏪','whatsapp'=>'💬','maxim'=>'🛵']; ?>
             <span class="badge badge-blue">
               <?= $icons[$p['metode_pemesanan']] ?? '' ?> <?= ucfirst($p['metode_pemesanan']) ?>
             </span>

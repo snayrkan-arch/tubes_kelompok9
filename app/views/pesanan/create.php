@@ -30,6 +30,7 @@
           <select id="metode_pemesanan" name="metode_pemesanan" class="form-control">
             <option value="langsung">🏪 Langsung</option>
             <option value="whatsapp">💬 WhatsApp</option>
+            <option value="maxim">🛵 Maxim</option>
           </select>
         </div>
         <div class="form-group">
