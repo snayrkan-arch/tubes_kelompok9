@@ -1,8 +1,8 @@
 <?php $pageTitle = 'Daftar Menu'; ?>
 
 <div class="page-header">
-  <h2>🍱 Daftar Menu</h2>
-  <a href="<?= BASE_URL ?>/menu/tambah" class="btn btn-primary">➕ Tambah Menu</a>
+  <h2>Daftar Menu</h2>
+  <a href="<?= BASE_URL ?>/menu/tambah" class="btn btn-primary">+ Tambah Menu</a>
 </div>
 
 <div class="card">
@@ -28,7 +28,7 @@
           <td>Rp <?= number_format($m['harga'], 0, ',', '.') ?></td>
           <td>
             <span class="badge <?= $m['status_menu'] === 'tersedia' ? 'badge-success' : 'badge-danger' ?>">
-              <?= $m['status_menu'] === 'tersedia' ? '✅ Tersedia' : '❌ Habis' ?>
+              <?= $m['status_menu'] === 'tersedia' ? 'Tersedia' : 'Habis' ?>
             </span>
           </td>
           <td class="action-cell">
@@ -36,14 +36,14 @@
             <form method="POST" action="<?= BASE_URL ?>/menu/toggle/<?= $m['id_menu'] ?>" style="display:inline">
               <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($token ?? $_SESSION['csrf_token'] ?? '') ?>">
               <button type="submit" class="btn btn-xs <?= $m['status_menu'] === 'tersedia' ? 'btn-warning' : 'btn-success' ?>">
-                <?= $m['status_menu'] === 'tersedia' ? '🚫 Habis' : '✅ Tersedia' ?>
+                <?= $m['status_menu'] === 'tersedia' ? 'Habis' : 'Tersedia' ?>
               </button>
             </form>
-            <a href="<?= BASE_URL ?>/menu/edit/<?= $m['id_menu'] ?>" class="btn btn-xs btn-outline">✏️ Edit</a>
+            <a href="<?= BASE_URL ?>/menu/edit/<?= $m['id_menu'] ?>" class="btn btn-xs btn-outline">Edit</a>
             <form method="POST" action="<?= BASE_URL ?>/menu/hapus/<?= $m['id_menu'] ?>" style="display:inline"
                   onsubmit="return confirm('Hapus menu ini?')">
               <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
-              <button type="submit" class="btn btn-xs btn-danger">🗑️ Hapus</button>
+              <button type="submit" class="btn btn-xs btn-danger">Hapus</button>
             </form>
           </td>
         </tr>

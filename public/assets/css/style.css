@@ -394,6 +394,7 @@ select.form-control { cursor: pointer; }
 
 /* ── Helpers ─────────────────────────────────────────────────── */
 .text-center { text-align: center; }
+.text-nowrap { white-space: nowrap; }
 .text-muted  { color: var(--gray); }
 .text-sm     { font-size: .8rem; }
 .text-xs     { font-size: .72rem; }

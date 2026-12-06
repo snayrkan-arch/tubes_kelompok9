@@ -1,14 +1,14 @@
 <?php $pageTitle = 'Pesanan Baru'; ?>
 
 <div class="page-header">
-  <h2>➕ Pesanan Baru</h2>
+  <h2>Pesanan Baru</h2>
   <a href="<?= BASE_URL ?>/pesanan" class="btn btn-outline">← Kembali</a>
 </div>
 
 <div class="order-layout">
   <!-- Kiri: form info pelanggan + metode -->
   <div class="card order-info">
-    <h3 class="section-title">📝 Informasi Pesanan</h3>
+    <h3 class="section-title">Informasi Pesanan</h3>
     <form method="POST" action="<?= BASE_URL ?>/pesanan/baru" id="orderForm">
       <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($token) ?>">
 
@@ -28,16 +28,15 @@
         <div class="form-group">
           <label for="metode_pemesanan">Metode Pemesanan</label>
           <select id="metode_pemesanan" name="metode_pemesanan" class="form-control">
-            <option value="langsung">🏪 Langsung</option>
-            <option value="whatsapp">💬 WhatsApp</option>
-            <option value="maxim">🛵 Maxim</option>
+            <option value="langsung">Langsung</option>
+            <option value="whatsapp">WhatsApp</option>
           </select>
         </div>
         <div class="form-group">
           <label for="jenis_pesanan">Jenis Pesanan</label>
           <select id="jenis_pesanan" name="jenis_pesanan" class="form-control">
-            <option value="dine_in">🍽️ Dine In</option>
-            <option value="take_away">📦 Take Away</option>
+            <option value="dine_in">Dine In</option>
+            <option value="take_away">Take Away</option>
           </select>
         </div>
       </div>
@@ -50,16 +49,16 @@
       <div class="item-count-note text-muted text-sm" id="itemNote">Belum ada menu dipilih.</div>
 
       <button type="submit" class="btn btn-primary btn-full mt-3" id="submitBtn" disabled>
-        🛒 Buat Pesanan
+        Buat Pesanan
       </button>
     </form>
   </div>
 
   <!-- Kanan: pilih menu -->
   <div class="card order-menu">
-    <h3 class="section-title">🍱 Pilih Menu</h3>
+    <h3 class="section-title">Pilih Menu</h3>
     <div class="menu-search-wrap">
-      <input type="text" id="menuSearch" class="form-control" placeholder="🔍 Cari nama menu…">
+      <input type="text" id="menuSearch" class="form-control" placeholder="Cari nama menu…">
     </div>
     <div class="menu-grid" id="menuGrid">
       <?php if (empty($menus)): ?>

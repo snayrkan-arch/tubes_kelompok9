@@ -5,21 +5,21 @@ $grand = array_sum(array_column($pesanan['items'], 'subtotal'));
 ?>
 
 <div class="page-header">
-  <h2>💳 Proses Pembayaran</h2>
+  <h2>Proses Pembayaran</h2>
   <a href="<?= BASE_URL ?>/pesanan/<?= $pesanan['id_pesanan'] ?>/detail" class="btn btn-outline">← Kembali</a>
 </div>
 
 <div class="payment-layout">
   <!-- Ringkasan pesanan -->
   <div class="card">
-    <h3 class="section-title">📋 Ringkasan Pesanan #<?= $pesanan['id_pesanan'] ?></h3>
+    <h3 class="section-title">Ringkasan Pesanan #<?= $pesanan['id_pesanan'] ?></h3>
     <div class="struk-mini">
       <div class="struk-row-m">
         <span>Pelanggan</span><strong><?= htmlspecialchars($pesanan['nama_pelanggan']) ?></strong>
       </div>
       <div class="struk-row-m">
         <span>Jenis</span>
-        <strong><?= $pesanan['jenis_pesanan'] === 'dine_in' ? '🍽️ Dine In' : '📦 Take Away' ?></strong>
+        <strong><?= $pesanan['jenis_pesanan'] === 'dine_in' ? 'Dine In' : 'Take Away' ?></strong>
       </div>
       <hr>
       <?php foreach ($pesanan['items'] as $item): ?>
@@ -38,7 +38,7 @@ $grand = array_sum(array_column($pesanan['items'], 'subtotal'));
 
   <!-- Form pembayaran -->
   <div class="card card-form">
-    <h3 class="section-title">💰 Pilih Metode Pembayaran</h3>
+    <h3 class="section-title">Pilih Metode Pembayaran</h3>
     <form method="POST" action="<?= BASE_URL ?>/pembayaran/<?= $pesanan['id_pesanan'] ?>/proses" id="payForm">
       <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($token) ?>">
       <input type="hidden" id="grandVal" value="<?= $grand ?>">
@@ -47,11 +47,11 @@ $grand = array_sum(array_column($pesanan['items'], 'subtotal'));
       <div class="payment-method-group">
         <label class="pay-opt">
           <input type="radio" name="metode_pembayaran" value="tunai" checked>
-          <span class="pay-opt-label">💵 Tunai</span>
+          <span class="pay-opt-label">Tunai</span>
         </label>
         <label class="pay-opt">
           <input type="radio" name="metode_pembayaran" value="qris">
-          <span class="pay-opt-label">📱 QRIS</span>
+          <span class="pay-opt-label">QRIS</span>
         </label>
       </div>
 
@@ -80,19 +80,19 @@ $grand = array_sum(array_column($pesanan['items'], 'subtotal'));
           <span class="km-val" id="kembalianVal">Rp 0</span>
         </div>
         <div class="text-danger text-sm" id="kurangMsg" style="display:none">
-          ⚠️ Uang yang diterima kurang!
+          Uang yang diterima kurang!
         </div>
       </div>
 
       <div id="qrisSection" style="display:none">
         <div class="qris-info">
-          <p>📱 Silakan tunjukkan kode QRIS kepada pelanggan untuk melakukan pembayaran.</p>
+          <p>Silakan tunjukkan kode QRIS kepada pelanggan untuk melakukan pembayaran.</p>
           <p class="qris-total">Total: <strong>Rp <?= number_format($grand, 0, ',', '.') ?></strong></p>
         </div>
       </div>
 
       <button type="submit" class="btn btn-success btn-full btn-lg mt-4" id="payBtn">
-        ✅ Konfirmasi Pembayaran Lunas
+        Konfirmasi Pembayaran Lunas
       </button>
     </form>
   </div>

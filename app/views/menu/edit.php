@@ -1,7 +1,7 @@
 <?php $pageTitle = 'Edit Menu'; ?>
 
 <div class="page-header">
-  <h2>✏️ Edit Menu</h2>
+  <h2>Edit Menu</h2>
   <a href="<?= BASE_URL ?>/menu" class="btn btn-outline">← Kembali</a>
 </div>
 
@@ -24,14 +24,14 @@
       <div class="form-group">
         <label for="status_menu">Status</label>
         <select id="status_menu" name="status_menu" class="form-control">
-          <option value="tersedia" <?= $menu['status_menu'] === 'tersedia' ? 'selected' : '' ?>>✅ Tersedia</option>
-          <option value="habis"    <?= $menu['status_menu'] === 'habis'    ? 'selected' : '' ?>>❌ Habis</option>
+          <option value="tersedia" <?= $menu['status_menu'] === 'tersedia' ? 'selected' : '' ?>>Tersedia</option>
+          <option value="habis"    <?= $menu['status_menu'] === 'habis'    ? 'selected' : '' ?>>Habis</option>
         </select>
       </div>
     </div>
 
     <div class="form-actions">
-      <button type="submit" class="btn btn-primary">💾 Simpan Perubahan</button>
+      <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
       <a href="<?= BASE_URL ?>/menu" class="btn btn-outline">Batal</a>
     </div>
   </form>

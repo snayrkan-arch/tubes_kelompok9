@@ -1,7 +1,7 @@
 <?php $pageTitle = 'Tambah Akun Pengguna'; ?>
 
 <div class="page-header">
-  <h2>➕ Tambah Akun Pengguna</h2>
+  <h2>Tambah Akun Pengguna</h2>
   <a href="<?= BASE_URL ?>/users" class="btn btn-outline">← Kembali</a>
 </div>
 
@@ -18,8 +18,8 @@
       <div class="form-group">
         <label for="role">Role <span class="required">*</span></label>
         <select id="role" name="role" class="form-control">
-          <option value="karyawan">👤 Karyawan</option>
-          <option value="pemilik">👑 Pemilik</option>
+          <option value="karyawan">Karyawan</option>
+          <option value="pemilik">Pemilik</option>
         </select>
       </div>
     </div>
@@ -44,7 +44,7 @@
     </div>
 
     <div class="form-actions">
-      <button type="submit" class="btn btn-primary">💾 Simpan Akun</button>
+      <button type="submit" class="btn btn-primary">Simpan Akun</button>
       <a href="<?= BASE_URL ?>/users" class="btn btn-outline">Batal</a>
     </div>
   </form>

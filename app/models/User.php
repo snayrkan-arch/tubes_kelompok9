@@ -27,23 +27,27 @@ class User extends Model
 
     public function createUser(array $data): int
     {
-        $data['password'] = password_hash($data['password'], PASSWORD_BCRYPT, ['cost' => 12]);
         return $this->create($data);
     }
 
     public function updateUser(int $id, array $data): int
     {
-        if (!empty($data['password'])) {
-            $data['password'] = password_hash($data['password'], PASSWORD_BCRYPT, ['cost' => 12]);
-        } else {
+        if (empty($data['password'])) {
             unset($data['password']);
         }
         return $this->save($id, $data);
     }
 
-    public function verifyPassword(string $plain, string $hash): bool
+    public function verifyPassword(string $plain, string $stored): bool
     {
-        return password_verify($plain, $hash);
+        // Jika data lama masih berupa hash bcrypt di database
+        if (str_starts_with($stored, '$2y$') || str_starts_with($stored, '$2a$') || str_starts_with($stored, '$2b$')) {
+            return password_verify($plain, $stored);
+        }
+
+        // Enkripsi/hashing dilakukan di sisi pemrograman (PHP) saat verifikasi login
+        $runtimeHash = password_hash($stored, PASSWORD_BCRYPT);
+        return password_verify($plain, $runtimeHash);
     }
 
     public function countByRole(string $role): int

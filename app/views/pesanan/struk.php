@@ -75,7 +75,7 @@ function rpFmt(float $n): string {
 </style>
 
 <div class="no-print print-actions">
-  <button class="btn-p" onclick="window.print()">🖨️ Cetak Struk</button>
+  <button class="btn-p" onclick="window.print()">Cetak Struk</button>
   <a class="btn-b" href="<?= BASE_URL ?>/pesanan/<?= $pesanan['id_pesanan'] ?>/detail">← Kembali</a>
 </div>
 
@@ -156,7 +156,7 @@ function rpFmt(float $n): string {
     <div class="struk-divider"></div>
     <div class="struk-footer">
       <p>Terima kasih telah berkunjung!</p>
-      <p>Semoga makanannya enak 😊</p>
+      <p>Semoga makanannya enak</p>
       <p><?= APP_NAME ?> · <?= APP_CITY ?></p>
     </div>
   </div>

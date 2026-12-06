@@ -48,7 +48,7 @@
             autocomplete="current-password"
           >
           <button type="button" class="input-addon" id="togglePwd" aria-label="Tampilkan password">
-            👁️
+            Lihat
           </button>
         </div>
       </div>
@@ -67,7 +67,8 @@
 <script>
 document.getElementById('togglePwd').addEventListener('click', function() {
   const pwd = document.getElementById('password');
-  pwd.type = pwd.type === 'password' ? 'text' : 'password';
-  this.textContent = pwd.type === 'password' ? '👁️' : '🙈';
+  const show = pwd.type === 'password';
+  pwd.type = show ? 'text' : 'password';
+  this.textContent = show ? 'Tutup' : 'Lihat';
 });
 </script>

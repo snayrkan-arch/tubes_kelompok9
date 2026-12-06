@@ -110,7 +110,7 @@ function formatRp(float $n): string {
             <td class="text-muted text-sm"><?= date('d/m/Y H:i', strtotime($p['tanggal_waktu'])) ?></td>
             <td><?= ucfirst($p['metode_pemesanan'] ?? 'langsung') ?></td>
             <td><?= ($p['jenis_pesanan'] ?? 'dine_in') === 'dine_in' ? 'Makan di Tempat' : 'Dibawa Pulang' ?></td>
-            <td><?= formatRp((float)($p['total_bayar'] ?? 0)) ?></td>
+            <td class="text-nowrap"><?= formatRp((float)($p['total_bayar'] ?? 0)) ?></td>
             <td>
               <?php if (($p['status_pembayaran'] ?? '') === 'lunas'): ?>
                 <span class="badge badge-success">Lunas</span>

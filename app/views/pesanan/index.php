@@ -1,8 +1,8 @@
 <?php $pageTitle = 'Daftar Pesanan'; ?>
 
 <div class="page-header">
-  <h2>📋 Daftar Pesanan</h2>
-  <a href="<?= BASE_URL ?>/pesanan/baru" class="btn btn-primary">➕ Pesanan Baru</a>
+  <h2>Daftar Pesanan</h2>
+  <a href="<?= BASE_URL ?>/pesanan/baru" class="btn btn-primary">+ Pesanan Baru</a>
 </div>
 
 <!-- Filter bar -->
@@ -58,17 +58,16 @@
           <td><?= htmlspecialchars($p['nama_pelanggan']) ?></td>
           <td class="text-sm text-muted"><?= htmlspecialchars($p['nama_user'] ?? '-') ?></td>
           <td>
-            <?php $icons = ['langsung'=>'🏪','whatsapp'=>'💬','maxim'=>'🛵']; ?>
             <span class="badge badge-blue">
-              <?= $icons[$p['metode_pemesanan']] ?? '' ?> <?= ucfirst($p['metode_pemesanan']) ?>
+              <?= ucfirst($p['metode_pemesanan']) ?>
             </span>
           </td>
           <td>
             <span class="badge <?= $p['jenis_pesanan'] === 'dine_in' ? 'badge-green' : 'badge-orange' ?>">
-              <?= $p['jenis_pesanan'] === 'dine_in' ? '🍽️ Dine In' : '📦 Take Away' ?>
+              <?= $p['jenis_pesanan'] === 'dine_in' ? 'Dine In' : 'Take Away' ?>
             </span>
           </td>
-          <td>Rp <?= number_format((float)($p['total_bayar'] ?? 0), 0, ',', '.') ?></td>
+          <td class="text-nowrap">Rp <?= number_format((float)($p['total_bayar'] ?? 0), 0, ',', '.') ?></td>
           <td>
             <span class="badge status-<?= $p['status_pesanan'] ?>">
               <?= ucfirst($p['status_pesanan']) ?>
@@ -76,17 +75,17 @@
           </td>
           <td>
             <span class="badge <?= ($p['status_pembayaran'] ?? '') === 'lunas' ? 'badge-success' : 'badge-danger' ?>">
-              <?= ($p['status_pembayaran'] ?? '') === 'lunas' ? '✅ Lunas' : '⏳ Belum Lunas' ?>
+              <?= ($p['status_pembayaran'] ?? '') === 'lunas' ? 'Lunas' : 'Belum Lunas' ?>
             </span>
           </td>
           <td class="text-sm text-muted"><?= date('d/m/Y H:i', strtotime($p['tanggal_waktu'])) ?></td>
           <td class="action-cell">
             <a href="<?= BASE_URL ?>/pesanan/<?= $p['id_pesanan'] ?>/detail" class="btn btn-xs btn-outline">Detail</a>
             <?php if (($p['status_pembayaran'] ?? '') !== 'lunas' && $p['status_pesanan'] !== 'dibatalkan'): ?>
-            <a href="<?= BASE_URL ?>/pembayaran/<?= $p['id_pesanan'] ?>" class="btn btn-xs btn-success">💳 Bayar</a>
+            <a href="<?= BASE_URL ?>/pembayaran/<?= $p['id_pesanan'] ?>" class="btn btn-xs btn-success">Bayar</a>
             <?php endif; ?>
             <?php if ($p['status_pesanan'] === 'selesai'): ?>
-            <a href="<?= BASE_URL ?>/pesanan/<?= $p['id_pesanan'] ?>/struk" class="btn btn-xs btn-orange">🖨️</a>
+            <a href="<?= BASE_URL ?>/pesanan/<?= $p['id_pesanan'] ?>/struk" class="btn btn-xs btn-orange">Struk</a>
             <?php endif; ?>
           </td>
         </tr>
